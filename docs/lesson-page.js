@@ -1903,6 +1903,23 @@ function renderMissingLesson() {
 
 function renderLesson(selection) {
   const { branchName, lesson } = selection;
+  if (isPublicDemo) {
+    document.title = `${lesson.title} | CURIOUSBOOSTER`;
+    const description = document.querySelector('meta[name="description"]');
+    if (description) {
+      description.content = `${branchName}: ${lesson.intro}`.slice(0, 160);
+    }
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.append(canonical);
+    }
+    canonical.href = new URL(
+      `lesson.html?lesson=${encodeURIComponent(lesson.id)}`,
+      document.baseURI
+    ).href;
+  }
   readerCard.replaceChildren();
   readerCard.classList.add("reader-document");
 

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://brightarhinful1988-ux.github.io/curiousbooster-/sitemap.xml
