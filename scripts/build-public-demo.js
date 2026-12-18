@@ -6,7 +6,8 @@ const APP_DIRECTORY = path.join(__dirname, "..");
 const OUTPUT_DIRECTORY = process.env.CURIOUSBOOSTER_DEMO_OUTPUT
   ? path.resolve(process.env.CURIOUSBOOSTER_DEMO_OUTPUT)
   : path.join(APP_DIRECTORY, "docs");
-const HTML_PAGES = ["index.html", "lesson.html", "quiz.html"];
+const PUBLIC_SITE_URL = "https://brightarhinful1988-ux.github.io/curiousbooster-/";
+const HTML_PAGES = ["index.html", "subjects.html", "lesson.html", "quiz.html"];
 const STATIC_FILES = [
   "styles.css",
   "app-client.js",
@@ -95,9 +96,29 @@ function buildPublicDemo(outputDirectory) {
     path.join(outputDirectory, "assets"),
     { recursive: true }
   );
+  const branches = loadCurriculum();
   fs.writeFileSync(
     path.join(outputDirectory, "curriculum.json"),
-    `${JSON.stringify({ branches: loadCurriculum() })}\n`
+    `${JSON.stringify({ branches })}\n`
+  );
+  const sitemapUrls = [
+    PUBLIC_SITE_URL,
+    `${PUBLIC_SITE_URL}subjects.html`,
+    ...branches.flatMap((branch) => branch.lessons.map((lesson) =>
+      `${PUBLIC_SITE_URL}lesson.html?lesson=${encodeURIComponent(lesson.id)}`
+    ))
+  ];
+  const sitemap = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...sitemapUrls.map((url) => `  <url><loc>${url.replace(/&/g, "&amp;")}</loc></url>`),
+    "</urlset>",
+    ""
+  ].join("\n");
+  fs.writeFileSync(path.join(outputDirectory, "sitemap.xml"), sitemap);
+  fs.writeFileSync(
+    path.join(outputDirectory, "robots.txt"),
+    `User-agent: *\nAllow: /\nSitemap: ${PUBLIC_SITE_URL}sitemap.xml\n`
   );
   fs.writeFileSync(path.join(outputDirectory, ".nojekyll"), "");
 }
