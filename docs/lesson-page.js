@@ -599,7 +599,7 @@ function createTopicFigure(lesson, subject, pageIndex, view) {
   });
 
   const caption = document.createElement("figcaption");
-  caption.textContent = `${lesson.title}: ${stages.join(" → ")}.`;
+  caption.textContent = `${lesson.title}: ${stages.join("; ")}.`;
   figure.append(svg, caption);
   return figure;
 }
@@ -616,11 +616,11 @@ function createLessonPicture(lesson, subject, pageIndex) {
   const focus = lessonStages[focusIndex];
   const figure = document.createElement("figure");
   figure.className = `reading-figure lesson-picture picture-${scene}`;
-  if (lesson.id !== "chemistry-periodic-table") {
-    const photo = window.lessonPhotoAttributions?.[lesson.id];
-    if (!photo) {
-      throw new Error(`No credited lesson photo is configured for ${lesson.id}.`);
-    }
+  const photo = window.lessonPhotoAttributions?.[lesson.id] ||
+    (lesson.id === "chemistry-periodic-table"
+      ? window.lessonPhotoAttributions?.["chemistry-atomic-structure"]
+      : null);
+  if (photo) {
     figure.classList.add("lesson-photo");
     const image = document.createElement("img");
     image.src = photo.path;
@@ -631,22 +631,7 @@ function createLessonPicture(lesson, subject, pageIndex) {
     const topicCaption = document.createElement("span");
     topicCaption.className = "lesson-photo-caption";
     topicCaption.textContent = `${lesson.title} — ${focus}.`;
-    const attribution = document.createElement("span");
-    attribution.className = "lesson-photo-credit";
-    attribution.append("Photo: ");
-    const source = document.createElement("a");
-    source.href = photo.sourceUrl;
-    source.target = "_blank";
-    source.rel = "noopener noreferrer";
-    source.textContent = photo.title;
-    attribution.append(source, ` by ${photo.artist} — `);
-    const license = document.createElement("a");
-    license.href = photo.licenseUrl;
-    license.target = "_blank";
-    license.rel = "noopener noreferrer";
-    license.textContent = photo.license;
-    attribution.append(license, " (Wikimedia Commons).");
-    caption.append(topicCaption, attribution);
+    caption.append(topicCaption, createLessonPhotoCredit(photo));
     figure.append(image, caption);
     return figure;
   }
@@ -1798,20 +1783,6 @@ function addReadingSection(parent, heading, paragraphs) {
   return section;
 }
 
-function createPlaneMirrorFigure() {
-  const figure = document.createElement("figure");
-  figure.className = "reading-figure lesson-photo";
-  const image = document.createElement("img");
-  image.src = "assets/plane-mirror-image-formation.svg";
-  image.alt = "Original ray diagram: a plane mirror reflects light from an object to an observer, who sees an upright virtual image the same distance behind the mirror.";
-  image.loading = "lazy";
-  image.decoding = "async";
-  const caption = document.createElement("figcaption");
-  caption.textContent = "Plane mirrors form an upright virtual image the same distance behind the mirror as the object is in front.";
-  figure.append(image, caption);
-  return figure;
-}
-
 function createLessonReadingImagesSection(lesson) {
   const images = (window.lessonReadingImages?.[lesson.id] || [])
     .filter((imageData) => !imageData.sectionTitle);
@@ -1841,8 +1812,34 @@ function createLessonReadingFigure(imageData) {
   image.decoding = "async";
   const caption = document.createElement("figcaption");
   caption.textContent = imageData.caption;
+  if (imageData.photoAttributionId) {
+    const photo = window.lessonPhotoAttributions?.[imageData.photoAttributionId];
+    if (!photo) {
+      throw new Error(`No photo attribution is configured for ${imageData.photoAttributionId}.`);
+    }
+    caption.append(createLessonPhotoCredit(photo));
+  }
   figure.append(image, caption);
   return figure;
+}
+
+function createLessonPhotoCredit(photo) {
+  const attribution = document.createElement("span");
+  attribution.className = "lesson-photo-credit";
+  attribution.append("Photo: ");
+  const source = document.createElement("a");
+  source.href = photo.sourceUrl;
+  source.target = "_blank";
+  source.rel = "noopener noreferrer";
+  source.textContent = photo.title;
+  attribution.append(source, ` by ${photo.artist} — `);
+  const license = document.createElement("a");
+  license.href = photo.licenseUrl;
+  license.target = "_blank";
+  license.rel = "noopener noreferrer";
+  license.textContent = photo.license;
+  attribution.append(license, " (Wikimedia Commons).");
+  return attribution;
 }
 
 function appendLessonReadingFigures(parent, lessonId, sectionTitle) {
@@ -2025,11 +2022,6 @@ function renderLesson(selection) {
         teachingSections[pageIndex].title,
         teachingSections[pageIndex].paragraphs
       );
-      if (pageIndex === 0) {
-        if (lesson.id === "physics-optics") {
-          extendedSection.append(createPlaneMirrorFigure());
-        }
-      }
       const sectionImages = (window.lessonReadingImages?.[lesson.id] || [])
         .filter((imageData) => imageData.sectionTitle === teachingSections[pageIndex].title);
       for (const imageData of sectionImages) {
@@ -2076,9 +2068,6 @@ function renderLesson(selection) {
         teachingSections[pageIndex].title,
         teachingSections[pageIndex].paragraphs
       );
-      if (pageIndex === 0 && lesson.id === "physics-optics") {
-        extendedSection.append(createPlaneMirrorFigure());
-      }
       appendLessonReadingFigures(
         extendedSection,
         lesson.id,
@@ -2105,13 +2094,13 @@ function renderLesson(selection) {
   const nextPage = document.createElement("a");
   nextPage.className = "read-lesson-button";
   nextPage.href = "#quiz-card";
-  nextPage.textContent = "Finish reading and continue to quiz →";
+  nextPage.textContent = "Finish reading and continue to quiz";
   thirdPage.append(nextPage);
 
   const back = document.createElement("a");
   back.className = "reader-return";
   back.href = "index.html";
-  back.textContent = "← Return to subjects and lessons";
+  back.textContent = "Return to subjects and lessons";
   thirdPage.append(back);
 
   const wordCount = pages

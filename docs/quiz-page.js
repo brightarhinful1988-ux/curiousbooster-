@@ -358,7 +358,7 @@ function renderQuiz(selection) {
   const returnLink = document.createElement("a");
   returnLink.className = "reader-return";
   returnLink.href = "index.html";
-  returnLink.textContent = "← Return to subjects and lessons";
+  returnLink.textContent = "Return to subjects and lessons";
   actions.append(advanceButton);
   quizCard.append(questionArea, options, feedback, actions, returnLink);
 
@@ -427,7 +427,7 @@ function renderQuiz(selection) {
           feedback.className = "quiz-feedback success";
           advanceButton.textContent = level === challengeQuestions.length
             ? "See challenge results"
-            : `Continue to level ${level + 1} →`;
+            : `Continue to level ${level + 1}`;
           advanceButton.hidden = false;
           advanceButton.onclick = renderLevel;
         } else {
