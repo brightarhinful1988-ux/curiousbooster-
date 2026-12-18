@@ -182,6 +182,7 @@ test("service worker caches the static shell but leaves API requests online-only
   const cachedLesson = { offline: "lesson" };
   const appScope = "https://curiousbooster.test/curiousbooster-/";
   const homePath = `${appScope}index.html`;
+  const subjectsPath = `${appScope}subjects.html`;
   const lessonPath = `${appScope}lesson.html`;
   let failLessonRefresh;
   const cache = {
@@ -233,6 +234,8 @@ test("service worker caches the static shell but leaves API requests online-only
   listeners.get("install")({ waitUntil: (promise) => { installPromise = promise; } });
   await installPromise;
   assert.ok(precachedPaths.includes(`${appScope}index.html`));
+  assert.ok(precachedPaths.includes(subjectsPath));
+  assert.ok(precachedPaths.includes(`${appScope}assets/lesson-reading-images.js`));
   assert.ok(precachedPaths.includes(`${appScope}assets/icon-photo-fire.jpg`));
   assert.ok(precachedPaths.every((item) => !new URL(item).pathname.startsWith("/curiousbooster-/api/")));
 
