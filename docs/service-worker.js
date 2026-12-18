@@ -1,9 +1,10 @@
 const APP_BASE_URL = new URL(self.registration.scope);
 const appUrl = (path) => new URL(path, APP_BASE_URL).href;
 const APP_BASE_PATH = APP_BASE_URL.pathname;
-const CACHE_NAME = "curiousbooster-shell-v13";
+const CACHE_NAME = "curiousbooster-shell-v14";
 const APP_SHELL = [
   "index.html",
+  "subjects.html",
   "lesson.html",
   "quiz.html",
   "styles.css",
@@ -30,6 +31,7 @@ const APP_SHELL_URLS = [...APP_SHELL, ...SERVER_ONLY_FILES, ...DEMO_ONLY_FILES].
 const PAGE_PATHS = new Set([
   APP_BASE_PATH,
   "index.html",
+  "subjects.html",
   "lesson.html",
   "quiz.html",
   "payment-return.html"

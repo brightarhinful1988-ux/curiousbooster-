@@ -1896,7 +1896,7 @@ function renderMissingLesson() {
   );
   const link = document.createElement("a");
   link.className = "read-lesson-button";
-  link.href = "index.html";
+  link.href = "subjects.html";
   link.textContent = "Browse lessons";
   readerCard.append(link);
 }
@@ -2116,7 +2116,7 @@ function renderLesson(selection) {
 
   const back = document.createElement("a");
   back.className = "reader-return";
-  back.href = "index.html";
+  back.href = "subjects.html";
   back.textContent = "Return to subjects and lessons";
   thirdPage.append(back);
 
@@ -2186,7 +2186,7 @@ if (lessonSelection) {
       );
       const link = document.createElement("a");
       link.className = "read-lesson-button";
-      link.href = "index.html";
+      link.href = "subjects.html";
       link.textContent = "Return to CURIOUSBOOSTER";
       readerCard.append(link);
     });

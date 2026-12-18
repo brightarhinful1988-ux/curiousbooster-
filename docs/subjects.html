@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-public-demo="true">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Study Ghana SHS science with CURIOUSBOOSTER: lessons and quizzes in biology, chemistry, physics, earth science, and more."
+    />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://brightarhinful1988-ux.github.io/curiousbooster-/subjects.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CURIOUSBOOSTER" />
+    <meta property="og:title" content="CURIOUSBOOSTER | Ghana SHS Science Lessons and Quizzes" />
+    <meta property="og:description" content="Study Ghana SHS science with lessons and quizzes in biology, chemistry, physics, earth science, and more." />
+    <meta property="og:url" content="https://brightarhinful1988-ux.github.io/curiousbooster-/subjects.html" />
+    <meta property="og:image" content="https://brightarhinful1988-ux.github.io/curiousbooster-/assets/ambitious-science-icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <title>CURIOUSBOOSTER | Ghana SHS Science Lessons and Quizzes</title>
+    <link rel="icon" type="image/svg+xml" href="assets/ambitious-science-icon.svg" />
+    <link rel="apple-touch-icon" href="assets/ambitious-science-icon-180.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="pwa.js" defer></script>
+    <script src="credits.js" defer></script>
+    <script src="assets/lesson-photo-attributions.js" defer></script>
+    <script src="app-client.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="CURIOUSBOOSTER home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/curiousbooster-science-logo.svg?v=2" alt="" />
+        </span>
+        <span>CURIOUSBOOSTER</span>
+      </a>
+      <div class="topbar-actions">
+        <span class="topbar-credit-balance" id="topbar-credit-balance" role="status" aria-live="polite">
+          <svg class="credit-icon" aria-hidden="true" viewBox="0 0 28 28">
+            <defs>
+              <linearGradient id="coin-face-balance" x1="4" y1="4" x2="23" y2="24" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fff4a8"></stop>
+                <stop offset=".38" stop-color="#ffc83d"></stop>
+                <stop offset=".72" stop-color="#f49a18"></stop>
+                <stop offset="1" stop-color="#d66a0b"></stop>
+              </linearGradient>
+              <linearGradient id="coin-edge-balance" x1="3" y1="5" x2="25" y2="24" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f9cf68"></stop>
+                <stop offset=".5" stop-color="#b96813"></stop>
+                <stop offset="1" stop-color="#8f470d"></stop>
+              </linearGradient>
+            </defs>
+            <ellipse cx="14" cy="24.2" rx="8.3" ry="1.7" fill="#653d1d" opacity=".18"></ellipse>
+            <circle cx="14" cy="13" r="11.2" fill="url(#coin-edge-balance)"></circle>
+            <circle cx="14" cy="12.2" r="9.2" fill="url(#coin-face-balance)" stroke="#fff0a0" stroke-width=".7"></circle>
+            <circle cx="14" cy="12.2" r="7.7" fill="none" stroke="#c87913" stroke-opacity=".62" stroke-width=".7"></circle>
+            <path d="M8.2 8.4a7.3 7.3 0 0 1 9.7-2.2" fill="none" stroke="#fffbe2" stroke-linecap="round" stroke-width="1.2" opacity=".88"></path>
+            <path d="M14.9 7.4v9.5m2.4-7.6c-.6-.7-1.5-1-2.7-1-1.4 0-2.4.7-2.4 1.8 0 2.7 5.1 1.1 5.1 3.9 0 1.2-1.1 2-2.8 2-1.2 0-2.2-.4-2.9-1.2" fill="none" stroke="#81430b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35"></path>
+            <path d="m21.3 5.1.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" fill="#fff8d0"></path>
+          </svg>
+          <span id="topbar-credit-balance-label">Credits: sign in</span>
+        </span>
+        <a class="topbar-credit-link" id="topbar-credit-link" href="#account-panel">
+          <span>My account</span><span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="account-panel public-demo-notice" id="public-demo-notice" hidden>
+        <div class="account-panel-heading">
+          <div>
+            <p class="eyebrow">FREE PUBLIC DEMO</p>
+            <h2>Explore lessons and quizzes</h2>
+          </div>
+        </div>
+        <p class="account-credit-explainer">
+          This demo does not have accounts, payments, or online saved progress. Quiz progress is stored only in this browser.
+        </p>
+      </section>
+
+      <section class="account-panel" id="account-panel" aria-labelledby="account-heading">
+        <div class="account-panel-heading">
+          <div>
+            <p class="eyebrow">YOUR LEARNING CREDITS</p>
+            <h2 id="account-heading">One credit unlocks one lesson</h2>
+          </div>
+          <p class="account-credit-balance" id="account-credit-balance">Sign in to view credits</p>
+        </div>
+        <p class="account-credit-explainer">
+          For adult learners age 18 and over. Unlocked lessons are yours to revisit; quizzes and repeat visits do not use another credit.
+        </p>
+        <div id="auth-view">
+          <form class="account-form" id="auth-form">
+            <label>
+              Email
+              <input id="account-email" name="email" type="email" autocomplete="email" required maxlength="254" />
+            </label>
+            <label>
+              Password
+              <input id="account-password" name="password" type="password" autocomplete="current-password" minlength="10" required maxlength="200" />
+              <span class="field-hint">Use at least 10 characters.</span>
+            </label>
+            <div class="account-form-actions">
+              <button class="read-lesson-button account-action" type="submit" value="login">Sign in</button>
+              <button class="secondary-button account-action" type="submit" value="register">Create account</button>
+            </div>
+          </form>
+        </div>
+        <div id="signed-in-view" hidden>
+          <div class="signed-in-row">
+            <p>Signed in as <strong id="account-email-label"></strong></p>
+            <button class="secondary-button" id="sign-out-button" type="button">Sign out</button>
+          </div>
+          <div class="credit-packages">
+            <h3>Get more lesson credits</h3>
+            <p class="package-note">
+              Available lesson credit packages.
+            </p>
+            <div class="package-list" id="package-list"></div>
+          </div>
+        </div>
+        <section class="account-deletion" id="delete-account" aria-labelledby="delete-account-heading">
+          <h3 id="delete-account-heading">Delete your account</h3>
+          <p>Your account, lesson unlocks, credits, and purchase records stored by CURIOUSBOOSTER will be permanently deleted. Paystack may retain its own transaction records under its policies.</p>
+          <p id="delete-account-sign-in">To request deletion, <a href="#auth-form">sign in to your account</a>, then confirm your password below.</p>
+          <form class="account-deletion-form" id="account-deletion-form" hidden>
+            <label for="delete-account-password">Confirm your password</label>
+            <input id="delete-account-password" name="password" type="password" autocomplete="current-password" required maxlength="200" />
+            <label class="deletion-confirmation">
+              <input id="delete-account-confirm" type="checkbox" required />
+              I understand this permanently deletes my account and app data.
+            </label>
+            <button class="danger-button" type="submit">Permanently delete account</button>
+          </form>
+        </section>
+        <p class="account-status" id="account-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="branch-section" aria-labelledby="branch-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">EXPLORE THE SCIENCES</p>
+            <h2 id="branch-heading">Choose a branch of science</h2>
+          </div>
+          <p class="level-hint">Every subject is grouped by SHS year in a suggested learning sequence.</p>
+        </div>
+        <div class="branch-picker" id="branch-picker" role="group" aria-label="Science branches"></div>
+      </section>
+
+      <section class="learning-layout" aria-label="Science lessons" hidden>
+        <aside class="lesson-panel" aria-labelledby="lesson-list-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">YOUR LEARNING PATH</p>
+              <h2 id="lesson-list-heading">Lessons</h2>
+            </div>
+            <span class="lesson-count" id="lesson-count"></span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Your progress</span>
+              <span id="progress-text">0 of 0 done</span>
+            </div>
+            <div
+              class="progress-track"
+              id="progress-track"
+              role="progressbar"
+              aria-label="Lessons completed"
+              aria-valuemin="0"
+              aria-valuemax="0"
+              aria-valuenow="0"
+            >
+              <span id="progress-fill"></span>
+            </div>
+          </div>
+          <nav class="lesson-list" id="lesson-list" aria-label="Choose a science lesson"></nav>
+        </aside>
+
+        <article class="lesson-content" id="lesson-content" aria-live="polite"></article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Stay curious. Keep asking why.</span>
+      <span>For adult learners studying secondary science <span aria-hidden="true">✳</span></span>
+      <a href="#delete-account">Delete account</a>
+    </footer>
+  </body>
+</html>
