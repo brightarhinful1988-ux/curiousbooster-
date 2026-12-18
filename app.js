@@ -572,7 +572,8 @@ const branches = [
         "A flowchart can represent the steps and decisions in an algorithm.",
         "What is an algorithm?",
         ["A precise sequence of steps for solving a problem", "A type of computer screen", "A random collection of numbers"],
-        "Algorithms describe orderly steps that solve a problem or complete a task."),
+        "Algorithms describe orderly steps that solve a problem or complete a task.",
+        'for score in (49, 50, 101):\n    if score < 0 or score > 100:\n        result = "Invalid score"\n    elif score >= 50:\n        result = "Pass"\n    else:\n        result = "Try again"\n    print(score, result)'),
       makeLesson("computing-hardware", "Year 1", "Computer systems and hardware",
         "A computer system uses hardware and software together. The processor executes instructions, memory holds data the computer is using, and input and output devices let people communicate with it.",
         "The CPU processes instructions, while main memory stores programs and data currently in use.",
@@ -1144,12 +1145,93 @@ const biologyLearningNotes = {
   }
 };
 
+const computingAlgorithmsLearningNotes = {
+  objectives: [
+    "Explain what an algorithm is and describe features of a reliable one.",
+    "Recognise sequence, selection, and iteration in an algorithm.",
+    "Represent a solution with pseudocode or a flowchart and trace its steps.",
+    "Choose test cases that check normal, boundary, and invalid inputs."
+  ],
+  vocabulary: [
+    ["Algorithm", "A clear, finite set of steps for solving a problem or completing a task."],
+    ["Sequence", "Instructions carried out one after another in a specified order."],
+    ["Selection", "A decision that chooses a path according to a condition."],
+    ["Iteration", "Repeating a set of instructions, usually while a condition holds or for a set number of times."],
+    ["Pseudocode", "A readable, language-independent way to describe program steps."],
+    ["Flowchart", "A diagram that uses standard shapes and arrows to show steps and decisions."],
+    ["Trace table", "A table that records how variable values change as an algorithm runs."],
+    ["Test case", "A chosen input, with an expected result, used to check an algorithm."]
+  ],
+  sections: [
+    {
+      title: "1. What makes a good algorithm?",
+      body: "An algorithm describes how to move from a problem to a result. It identifies the information needed as input, the operations or decisions to perform, and the output that should be produced. Its instructions should be precise enough that two people following them in the same way get the same intended result. The steps should also be in a sensible order, handle the inputs the problem allows, and finish after a finite number of steps. A process that repeats forever without reaching a stopping condition does not solve the task.\n\nAn algorithm is not the same as a computer program. An algorithm is the plan for solving the problem; a program expresses that plan in a programming language with rules for syntax. The same algorithm can be written in Python or another language, or followed by a person without a computer. Before coding, check that the plan solves the actual problem rather than just producing an answer for one example."
+    },
+    {
+      title: "2. Sequence, selection, and iteration",
+      body: "Most introductory algorithms are built from three control structures. Sequence means instructions happen in order: read two numbers, add them, then display the total. Selection means a condition chooses between paths: if a score is at least 50, display “Pass”; otherwise display “Try again”. The condition should express exactly the rule in the problem. Iteration repeats steps: a program might process each item in a list or keep asking for a value until it is valid.\n\nThese structures can be combined. A shopping-total algorithm can repeat for each item, add each price to a running total, and then use selection to apply a discount only when a stated condition is met. Indentation in pseudocode often makes the structure easier to see, but the logic matters more than a particular punctuation style. Always identify where a decision begins and ends, and what condition eventually stops a loop."
+    },
+    {
+      title: "3. Describe and trace a solution",
+      body: "Pseudocode uses plain language and familiar control words such as INPUT, OUTPUT, IF, ELSE, and WHILE. It avoids many details of a specific programming language, so you can focus on the steps. A flowchart gives a visual version: an oval commonly marks a start or end, a parallelogram represents input or output, a rectangle represents a process, and a diamond represents a decision. Arrows show the direction in which the steps are followed.\n\nTo trace an algorithm, work through it one instruction at a time using a specific input. Record the values of important variables in a trace table after each assignment or loop. This can reveal a value that was overwritten, a branch that was never reached, or a loop that repeats too many times. A trace checks what the written steps do; it does not by itself prove the algorithm is correct for every possible input."
+    },
+    {
+      title: "4. Worked example: decide whether a score passes",
+      body: "Suppose the task is to display “Pass” for a valid score of 50 or higher and “Try again” for a lower valid score. First define the input range as 0 through 100. Check for an out-of-range value before comparing the score with the pass threshold; otherwise, a value such as 101 could incorrectly pass. For an input of 49, the value is valid but the pass condition is false, so the output is “Try again”. For 50, the value is valid and the pass condition is true, so the output is “Pass”. For 101, the first check catches the invalid input. Testing 50 is especially useful because it is the boundary where the expected result changes. A Python version of this decision appears in the code example on the final page."
+    },
+    {
+      title: "5. Test, find errors, and improve",
+      body: "Choose test cases to check different kinds of behaviour. A normal case is a typical valid input. A boundary case is at or next to a limit, such as 49, 50, or 100 for the score example. An invalid case is outside the permitted range, such as -1 or 101. For each case, write the expected result before tracing or running the algorithm, then compare it with the actual result. If they differ, find the earliest step where the values or path become incorrect.\n\nCommon logic errors include using > 50 instead of >= 50, forgetting to reset a running total, and writing a loop whose stopping condition can never become true. Improve a solution by correcting the rule, making the instructions clearer, and testing again. A successful test shows that the algorithm works for that case; it cannot guarantee correctness for every input, so use several carefully selected cases."
+    },
+    {
+      title: "6. From a problem to a program",
+      body: "A useful workflow is to restate the problem, list the required inputs and outputs, and split the work into smaller steps. Write pseudocode or draw a flowchart, then trace it with examples before translating it into code. After coding, run the same tests and compare the results with what you expected. For example, an algorithm for a school canteen order could read an item price and quantity, multiply them to find a subtotal, and display the amount due. It should also decide how to respond if the quantity is zero or the price is missing. Planning these cases early makes the final program easier to test and explain."
+    },
+    {
+      title: "7. Break a complex problem into smaller parts",
+      body: "Computational thinking helps turn a large task into steps that can be understood and checked. Decomposition means splitting a problem into smaller subproblems. Pattern recognition means noticing when the same kind of step happens repeatedly. Abstraction means keeping the details needed for the task and setting aside details that do not affect its answer. These ideas work together: first divide the task, then identify repeated work, and finally decide what information each step needs.\n\nFor a canteen order, separate the tasks of reading each item, calculating its cost, adding costs, applying any stated discount, and displaying the final amount. If every item uses the same price-times-quantity calculation, one repeated step can handle them all. The algorithm does not need a customer's favourite colour unless that information affects the result. A clear problem statement should say what counts as an item, which values are required, and what the program should do when information is missing."
+    },
+    {
+      title: "8. Worked example: keep a running total",
+      body: "Imagine a learner buys three items costing GH¢12, GH¢8, and GH¢15. The algorithm needs a variable called total, and it must start at zero before the first item is processed. For each price, add that price to the current total. The running values are 0, then 12, then 20, and finally 35, so the final amount is GH¢35. The trace-table image shows how recording each change makes the calculation easy to check.\n\nThe order matters. If total is not initialised, it may contain an old or undefined value. If the algorithm adds each price to itself instead of to total, it will not accumulate the order correctly. If there are no items, the loop should run zero times and the total should remain zero. For money calculations, a real program should also decide how it represents decimal amounts and should not rely on rounded display values for the internal calculation."
+    },
+    {
+      title: "9. Find an item with a linear search",
+      body: "A linear search checks items one at a time from the start of a list. To find 31 in the list 14, 22, 31, 45, compare with 14, then 22, then 31. The target is found on the third comparison, so the algorithm can stop and report its position. If the target is not found, the search stops after the final item and reports that there is no match. The list does not need to be sorted for this method.\n\nA useful search algorithm has two clear stopping conditions: stop when the target is found, or stop when there are no items left to check. Test a target at the first position, one in the middle, one at the end, and one that is absent. Also test an empty list. With an empty list, the algorithm should report “not found” without trying to access an item that does not exist. Returning the position and returning the item itself are different outputs, so decide which one the task requires."
+    },
+    {
+      title: "10. Use order to search more quickly",
+      body: "If a list is already sorted, binary search can reduce the number of comparisons. Check the middle item. If it is the target, stop; if the target is smaller, continue only in the lower half; if it is larger, continue only in the upper half. Repeat until the target is found or the remaining range is empty. For the sorted list 1, 3, 5, 7, 9, 11, 13, searching for 11 starts at 7, then keeps the upper half and checks 11.\n\nBinary search depends on the list being sorted according to the same rule used by the search. Applying it to an unsorted list can discard the half that contains the answer. A linear search may need to inspect every item, so its work grows roughly in proportion to the list length. Binary search repeatedly halves the remaining candidates, so its work grows much more slowly for large sorted lists. For a small list, the simpler linear search may be easier; choosing an algorithm means considering its assumptions and the size of the task."
+    },
+    {
+      title: "11. Check correctness, stopping, and edge cases",
+      body: "Correctness means the algorithm produces the required result for every input that the problem says it accepts. Begin by writing down the expected input range and output. Check that every decision covers all possibilities: if a condition is true, which steps run; if it is false, where does execution go? Check that a repeated process changes something that can eventually make its stopping condition true. A loop with no reachable stopping point can freeze a program or continue indefinitely.\n\nEdge cases sit at the limits or unusual ends of the input: zero items, one item, the smallest allowed value, the largest allowed value, a duplicate value, or a target that is missing. A program should handle these deliberately instead of accidentally. For example, a search cannot return a valid list position when the list is empty; it should return a clear “not found” result. A validation rule should reject an invalid input before the program uses it in later calculations. These checks make an algorithm more dependable for people using it."
+    },
+    {
+      title: "12. Practice: find the largest value",
+      body: "Try designing an algorithm that finds the largest number in a non-empty list. One approach is to treat the first value as the current largest. Then examine each remaining value; whenever a value is greater than the current largest, replace the current largest with it. When every value has been checked, output the stored largest value. For the list 8, 3, 12, 5, the stored value changes from 8 to 12 when 12 is examined, and it stays 12 when 5 is checked.\n\nBefore coding, decide what should happen for an empty list. The instructions above assume at least one value, because there is no first value to use as the starting largest. You could require a non-empty list or define a separate message for the empty case. Trace the algorithm with a list that is already increasing, one that is decreasing, a list with repeated largest values, and a one-item list. Explain why the algorithm still returns a correct answer in each allowed case."
+    },
+    {
+      title: "13. A final design checklist",
+      body: "Before you finish an algorithm, ask: Have I restated the problem clearly? Are the inputs, outputs, and permitted values known? Are the steps ordered and precise? Do the decisions cover both true and false outcomes? Does each loop have a reachable stopping condition? Have I considered empty, boundary, duplicate, and invalid cases where relevant? Can I trace the algorithm by hand and explain why each result is correct? Finally, have I tested different inputs rather than relying on one successful example?\n\nIf another learner cannot follow the instructions without guessing, improve the wording or representation. If a test fails, locate the first incorrect step, repair the logic, and run the test set again. Good algorithms are not simply long lists of commands: they are clear plans that meet a stated need, behave predictably, and can be checked."
+    }
+  ],
+  example: "For the score algorithm, trace 49 to “Try again”, 50 to “Pass”, and 101 to “Invalid score”. The three inputs check a normal low score, the decision boundary, and an invalid value.",
+  recap: "An algorithm is a precise plan with inputs, ordered steps, decisions or repetitions where needed, and an intended output. Pseudocode and flowcharts describe the plan; tracing and varied test cases help find errors before and after coding.",
+  watchOut: "A flowchart or pseudocode is a representation of an algorithm, not automatically a correct solution. Check its conditions, stopping points, and outputs against the original problem."
+};
+
 for (const biologyLesson of branches.find((branch) => branch.id === "biology").lessons) {
   biologyLesson.learningNotes = biologyLearningNotes[biologyLesson.id];
   if (biologyLesson.id === "biology-classification") {
     biologyLesson.duration = "20 min";
   }
 }
+
+const algorithmsLesson = branches.find((branch) => branch.id === "computer-science")
+  .lessons.find((lesson) => lesson.id === "computing-algorithms");
+algorithmsLesson.learningNotes = computingAlgorithmsLearningNotes;
+algorithmsLesson.duration = "18 min";
 
 const STORAGE_KEY = "curious.completed-lessons";
 const ACTIVE_SELECTION_KEY = "curious.active-selection";
@@ -1242,7 +1324,7 @@ function renderBranches() {
     button.className = "branch-card";
     button.setAttribute("aria-pressed", String(branch.id === activeBranchId));
     button.innerHTML = `
-      <span class="branch-icon" aria-hidden="true">${branch.icon}</span>
+      <span class="branch-icon" aria-hidden="true"><span class="branch-icon-glyph">${branch.icon}</span></span>
       <span>
         <span class="branch-name">${branch.name}</span>
         <span class="branch-description">${branch.summary}</span>

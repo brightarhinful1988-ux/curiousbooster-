@@ -100,7 +100,10 @@
       const icon = document.createElement("span");
       icon.className = "branch-icon";
       icon.setAttribute("aria-hidden", "true");
-      icon.textContent = branch.icon;
+      const glyph = document.createElement("span");
+      glyph.className = "branch-icon-glyph";
+      glyph.textContent = branch.icon;
+      icon.append(glyph);
       const text = document.createElement("span");
       const name = document.createElement("span");
       name.className = "branch-name";
@@ -158,7 +161,18 @@
       number.className = "lesson-number";
       number.setAttribute("aria-label", complete ? "Completed" : `Lesson ${lesson.year ? sequenceInYear : index + 1}`);
       number.textContent = complete ? "✓" : String(lesson.year ? sequenceInYear : index + 1).padStart(2, "0");
+      const photo = window.lessonPhotoAttributions?.[lesson.id];
+      let thumbnail = null;
+      if (photo) {
+        thumbnail = document.createElement("img");
+        thumbnail.className = "lesson-thumbnail";
+        thumbnail.src = photo.path;
+        thumbnail.alt = "";
+        thumbnail.loading = "lazy";
+        thumbnail.decoding = "async";
+      }
       const label = document.createElement("span");
+      label.className = "lesson-link-copy";
       const title = document.createElement("span");
       title.className = "lesson-link-title";
       title.textContent = lesson.title;
@@ -170,7 +184,11 @@
       lock.className = "lesson-lock-indicator";
       lock.setAttribute("aria-label", isPublicDemo ? "Available in public demo" : unlocked ? "Unlocked" : "Costs 1 credit");
       lock.textContent = isPublicDemo ? "Read" : unlocked ? "✓" : "1 cr";
-      button.append(number, label, lock);
+      button.append(number);
+      if (thumbnail) {
+        button.append(thumbnail);
+      }
+      button.append(label, lock);
       button.addEventListener("click", () => {
         activeLessonId = lesson.id;
         clearError();
