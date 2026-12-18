@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" role="img" aria-labelledby="title description">
+  <title id="title">Flowchart for checking a score</title>
+  <desc id="description">Read a score, check that it is between zero and one hundred, then decide whether it is at least fifty.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#477665"/>
+    </marker>
+  </defs>
+  <rect x="10" y="10" width="940" height="600" rx="24" fill="#f5f8f6" stroke="#d7e5dc" stroke-width="3"/>
+  <text x="480" y="52" text-anchor="middle" fill="#163d32" font-family="Arial, sans-serif" font-size="31" font-weight="700">Check input before applying the rule</text>
+  <ellipse cx="480" cy="100" rx="80" ry="30" fill="#175f48"/>
+  <text x="480" y="108" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="24" font-weight="700">START</text>
+  <rect x="365" y="155" width="230" height="58" rx="12" fill="#ffffff" stroke="#74a28b" stroke-width="3"/>
+  <text x="480" y="191" text-anchor="middle" fill="#243b35" font-family="Arial, sans-serif" font-size="23">Read score</text>
+  <path d="M480 130v22m0 62v18" fill="none" stroke="#477665" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="m480 230 150 66-150 66-150-66Z" fill="#fff3d3" stroke="#d4aa51" stroke-width="3"/>
+  <text x="480" y="290" text-anchor="middle" fill="#4a3a18" font-family="Arial, sans-serif" font-size="21">Is score from</text>
+  <text x="480" y="314" text-anchor="middle" fill="#4a3a18" font-family="Arial, sans-serif" font-size="21">0 to 100?</text>
+  <path d="M630 296h68" fill="none" stroke="#477665" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="660" y="283" fill="#176148" font-family="Arial, sans-serif" font-size="20" font-weight="700">NO</text>
+  <rect x="710" y="268" width="200" height="58" rx="12" fill="#ffffff" stroke="#74a28b" stroke-width="3"/>
+  <text x="810" y="304" text-anchor="middle" fill="#243b35" font-family="Arial, sans-serif" font-size="22">Invalid</text>
+  <path d="M480 362v34" fill="none" stroke="#477665" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="495" y="386" fill="#176148" font-family="Arial, sans-serif" font-size="20" font-weight="700">YES</text>
+  <path d="m480 400 150 66-150 66-150-66Z" fill="#fff3d3" stroke="#d4aa51" stroke-width="3"/>
+  <text x="480" y="472" text-anchor="middle" fill="#4a3a18" font-family="Arial, sans-serif" font-size="22">Score at least 50?</text>
+  <path d="M330 466h-52" fill="none" stroke="#477665" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="296" y="450" fill="#176148" font-family="Arial, sans-serif" font-size="20" font-weight="700">YES</text>
+  <rect x="70" y="437" width="200" height="58" rx="12" fill="#ffffff" stroke="#74a28b" stroke-width="3"/>
+  <text x="170" y="473" text-anchor="middle" fill="#243b35" font-family="Arial, sans-serif" font-size="22">Pass</text>
+  <path d="M630 466h68" fill="none" stroke="#477665" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="658" y="450" fill="#176148" font-family="Arial, sans-serif" font-size="20" font-weight="700">NO</text>
+  <rect x="710" y="437" width="200" height="58" rx="12" fill="#ffffff" stroke="#74a28b" stroke-width="3"/>
+  <text x="810" y="473" text-anchor="middle" fill="#243b35" font-family="Arial, sans-serif" font-size="21">Try again</text>
+</svg>
