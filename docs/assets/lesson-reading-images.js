@@ -59,14 +59,6 @@ window.lessonReadingImages = {
       "sectionTitle": "Build the central idea"
     }
   ],
-  "physics-optics": [
-    {
-      "path": "assets/lesson-illustrations/optics-ray-diagrams.webp",
-      "alt": "Optics diagrams tracing light rays through reflection and image formation.",
-      "caption": "Ray diagrams trace how light travels and reflects. For a plane mirror, the angle of incidence equals the angle of reflection.",
-      "sectionTitle": "Build the central idea"
-    }
-  ],
   "environment-ecosystems": [
     {
       "path": "assets/lesson-illustrations/biodiversity-importance.webp",
@@ -117,21 +109,24 @@ window.lessonReadingImages = {
   ],
   "computing-algorithms": [
     {
-      "path": "assets/lesson-illustrations/algorithm-input-process-output.svg",
-      "alt": "Three connected stages show prices entering an algorithm, being added, and producing a total.",
-      "caption": "Most solutions can be described as input, processing, and output. State each one before writing the algorithm.",
-      "sectionTitle": "6. From a problem to a program"
-    },
-    {
-      "path": "assets/lesson-illustrations/algorithm-score-flowchart.svg",
-      "alt": "Original flowchart that validates a score before choosing Pass or Try again.",
-      "caption": "Follow each decision branch: reject values outside 0–100, then compare valid scores with the pass mark.",
+      "path": "assets/lesson-photos/computing-python-variables.jpg",
+      "photoAttributionId": "computing-python-variables",
+      "alt": "A programmer working at a computer.",
+      "caption": "Programs are written, run, and tested on computers. This photograph shows a programmer at work, not a flowchart.",
       "sectionTitle": "4. Worked example: decide whether a score passes"
     },
     {
-      "path": "assets/lesson-illustrations/algorithm-running-total-trace.svg",
-      "alt": "Trace table showing a running total increasing from zero to GH¢35 as three prices are added.",
-      "caption": "A trace table makes each variable update visible: 0 + 12 = 12, then 12 + 8 = 20, then 20 + 15 = 35.",
+      "path": "assets/lesson-photos/computing-programming.jpg",
+      "photoAttributionId": "computing-programming",
+      "alt": "A computer display showing a software menu.",
+      "caption": "A computer program presents instructions and choices through an interface. The displayed menu is a real software interface, not a step diagram.",
+      "sectionTitle": "6. From a problem to a program"
+    },
+    {
+      "path": "assets/lesson-photos/computing-python-calculations.jpg",
+      "photoAttributionId": "computing-python-calculations",
+      "alt": "A scientific calculator used for numerical calculations.",
+      "caption": "A calculator can help check a program's numerical result against an expected answer.",
       "sectionTitle": "8. Worked example: keep a running total"
     }
   ],
