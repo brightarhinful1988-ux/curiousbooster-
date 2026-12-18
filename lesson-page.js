@@ -599,7 +599,7 @@ function createTopicFigure(lesson, subject, pageIndex, view) {
   });
 
   const caption = document.createElement("figcaption");
-  caption.textContent = `${lesson.title}: ${stages.join(" → ")}.`;
+  caption.textContent = `${lesson.title}: ${stages.join("; ")}.`;
   figure.append(svg, caption);
   return figure;
 }
@@ -616,11 +616,11 @@ function createLessonPicture(lesson, subject, pageIndex) {
   const focus = lessonStages[focusIndex];
   const figure = document.createElement("figure");
   figure.className = `reading-figure lesson-picture picture-${scene}`;
-  if (lesson.id !== "chemistry-periodic-table") {
-    const photo = window.lessonPhotoAttributions?.[lesson.id];
-    if (!photo) {
-      throw new Error(`No credited lesson photo is configured for ${lesson.id}.`);
-    }
+  const photo = window.lessonPhotoAttributions?.[lesson.id] ||
+    (lesson.id === "chemistry-periodic-table"
+      ? window.lessonPhotoAttributions?.["chemistry-atomic-structure"]
+      : null);
+  if (photo) {
     figure.classList.add("lesson-photo");
     const image = document.createElement("img");
     image.src = photo.path;
@@ -631,22 +631,7 @@ function createLessonPicture(lesson, subject, pageIndex) {
     const topicCaption = document.createElement("span");
     topicCaption.className = "lesson-photo-caption";
     topicCaption.textContent = `${lesson.title} — ${focus}.`;
-    const attribution = document.createElement("span");
-    attribution.className = "lesson-photo-credit";
-    attribution.append("Photo: ");
-    const source = document.createElement("a");
-    source.href = photo.sourceUrl;
-    source.target = "_blank";
-    source.rel = "noopener noreferrer";
-    source.textContent = photo.title;
-    attribution.append(source, ` by ${photo.artist} — `);
-    const license = document.createElement("a");
-    license.href = photo.licenseUrl;
-    license.target = "_blank";
-    license.rel = "noopener noreferrer";
-    license.textContent = photo.license;
-    attribution.append(license, " (Wikimedia Commons).");
-    caption.append(topicCaption, attribution);
+    caption.append(topicCaption, createLessonPhotoCredit(photo));
     figure.append(image, caption);
     return figure;
   }
@@ -1798,6 +1783,72 @@ function addReadingSection(parent, heading, paragraphs) {
   return section;
 }
 
+function createLessonReadingImagesSection(lesson) {
+  const images = (window.lessonReadingImages?.[lesson.id] || [])
+    .filter((imageData) => !imageData.sectionTitle);
+  if (images.length === 0) {
+    return null;
+  }
+
+  const section = document.createElement("section");
+  section.className = "reader-section lesson-visual-notes";
+  addTextElement(section, "p", "eyebrow", "VISUAL NOTES");
+  addTextElement(section, "h2", "reading-subheading", "Explore the idea in pictures");
+
+  for (const imageData of images) {
+    section.append(createLessonReadingFigure(imageData));
+  }
+
+  return section;
+}
+
+function createLessonReadingFigure(imageData) {
+  const figure = document.createElement("figure");
+  figure.className = "reading-figure lesson-photo lesson-supplemental-figure";
+  const image = document.createElement("img");
+  image.src = imageData.path;
+  image.alt = imageData.alt;
+  image.loading = "lazy";
+  image.decoding = "async";
+  const caption = document.createElement("figcaption");
+  caption.textContent = imageData.caption;
+  if (imageData.photoAttributionId) {
+    const photo = window.lessonPhotoAttributions?.[imageData.photoAttributionId];
+    if (!photo) {
+      throw new Error(`No photo attribution is configured for ${imageData.photoAttributionId}.`);
+    }
+    caption.append(createLessonPhotoCredit(photo));
+  }
+  figure.append(image, caption);
+  return figure;
+}
+
+function createLessonPhotoCredit(photo) {
+  const attribution = document.createElement("span");
+  attribution.className = "lesson-photo-credit";
+  attribution.append("Photo: ");
+  const source = document.createElement("a");
+  source.href = photo.sourceUrl;
+  source.target = "_blank";
+  source.rel = "noopener noreferrer";
+  source.textContent = photo.title;
+  attribution.append(source, ` by ${photo.artist} — `);
+  const license = document.createElement("a");
+  license.href = photo.licenseUrl;
+  license.target = "_blank";
+  license.rel = "noopener noreferrer";
+  license.textContent = photo.license;
+  attribution.append(license, " (Wikimedia Commons).");
+  return attribution;
+}
+
+function appendLessonReadingFigures(parent, lessonId, sectionTitle) {
+  const images = window.lessonReadingImages?.[lessonId] || [];
+  for (const imageData of images.filter((entry) => entry.sectionTitle === sectionTitle)) {
+    parent.append(createLessonReadingFigure(imageData));
+  }
+}
+
 function loadLesson() {
   const requestedLessonId = new URLSearchParams(window.location.search).get("lesson");
   if (requestedLessonId) {
@@ -1845,13 +1896,30 @@ function renderMissingLesson() {
   );
   const link = document.createElement("a");
   link.className = "read-lesson-button";
-  link.href = "index.html";
+  link.href = "subjects.html";
   link.textContent = "Browse lessons";
   readerCard.append(link);
 }
 
 function renderLesson(selection) {
   const { branchName, lesson } = selection;
+  if (isPublicDemo) {
+    document.title = `${lesson.title} | CURIOUSBOOSTER`;
+    const description = document.querySelector('meta[name="description"]');
+    if (description) {
+      description.content = `${branchName}: ${lesson.intro}`.slice(0, 160);
+    }
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.append(canonical);
+    }
+    canonical.href = new URL(
+      `lesson.html?lesson=${encodeURIComponent(lesson.id)}`,
+      document.baseURI
+    ).href;
+  }
   readerCard.replaceChildren();
   readerCard.classList.add("reader-document");
 
@@ -1884,6 +1952,11 @@ function renderLesson(selection) {
 
   addTextElement(firstPage, "h1", "reader-title", lesson.title);
   firstPage.append(createAudioReader(pages));
+  firstPage.append(createLessonPicture(lesson, branchName, 0));
+  const visualNotes = createLessonReadingImagesSection(lesson);
+  if (visualNotes) {
+    firstPage.append(visualNotes);
+  }
 
   const readingIntroduction = document.createElement("section");
   readingIntroduction.className = "reader-section lesson-reading-introduction";
@@ -1958,6 +2031,7 @@ function renderLesson(selection) {
           figure.append(image, caption);
           readingSection.append(figure);
         }
+        appendLessonReadingFigures(readingSection, lesson.id, section.title);
       }
       page.append(readingSection);
       const extendedSection = addReadingSection(
@@ -1965,9 +2039,11 @@ function renderLesson(selection) {
         teachingSections[pageIndex].title,
         teachingSections[pageIndex].paragraphs
       );
-      extendedSection.append(createLessonPicture(lesson, branchName, pageIndex));
-      extendedSection.append(createTopicFigure(lesson, branchName, pageIndex, 0));
-      extendedSection.append(createTopicFigure(lesson, branchName, pageIndex, 1));
+      const sectionImages = (window.lessonReadingImages?.[lesson.id] || [])
+        .filter((imageData) => imageData.sectionTitle === teachingSections[pageIndex].title);
+      for (const imageData of sectionImages) {
+        extendedSection.append(createLessonReadingFigure(imageData));
+      }
     }
 
     const example = document.createElement("aside");
@@ -2009,9 +2085,11 @@ function renderLesson(selection) {
         teachingSections[pageIndex].title,
         teachingSections[pageIndex].paragraphs
       );
-      extendedSection.append(createLessonPicture(lesson, branchName, pageIndex));
-      extendedSection.append(createTopicFigure(lesson, branchName, pageIndex, 0));
-      extendedSection.append(createTopicFigure(lesson, branchName, pageIndex, 1));
+      appendLessonReadingFigures(
+        extendedSection,
+        lesson.id,
+        teachingSections[pageIndex].title
+      );
     }
   }
 
@@ -2033,13 +2111,13 @@ function renderLesson(selection) {
   const nextPage = document.createElement("a");
   nextPage.className = "read-lesson-button";
   nextPage.href = "#quiz-card";
-  nextPage.textContent = "Finish reading and continue to quiz →";
+  nextPage.textContent = "Finish reading and continue to quiz";
   thirdPage.append(nextPage);
 
   const back = document.createElement("a");
   back.className = "reader-return";
-  back.href = "index.html";
-  back.textContent = "← Return to subjects and lessons";
+  back.href = "subjects.html";
+  back.textContent = "Return to subjects and lessons";
   thirdPage.append(back);
 
   const wordCount = pages
@@ -2108,7 +2186,7 @@ if (lessonSelection) {
       );
       const link = document.createElement("a");
       link.className = "read-lesson-button";
-      link.href = "index.html";
+      link.href = "subjects.html";
       link.textContent = "Return to CURIOUSBOOSTER";
       readerCard.append(link);
     });

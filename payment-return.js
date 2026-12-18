@@ -33,7 +33,7 @@
     .then((result) => {
       heading.textContent = "Payment confirmed";
       message.textContent = `${result.credits} lesson credits are now available in your account.`;
-      homeLink.href = "index.html?payment=success";
+      homeLink.href = "subjects.html?payment=success";
     })
     .catch((error) => {
       console.error("Payment confirmation failed.", error);

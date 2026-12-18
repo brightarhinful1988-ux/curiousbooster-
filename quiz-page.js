@@ -277,7 +277,7 @@ function renderMissingQuiz() {
   );
   const link = document.createElement("a");
   link.className = "read-lesson-button";
-  link.href = "index.html";
+  link.href = "subjects.html";
   link.textContent = "Browse lessons";
   quizCard.append(link);
 }
@@ -357,8 +357,8 @@ function renderQuiz(selection) {
   advanceButton.hidden = true;
   const returnLink = document.createElement("a");
   returnLink.className = "reader-return";
-  returnLink.href = "index.html";
-  returnLink.textContent = "← Return to subjects and lessons";
+  returnLink.href = "subjects.html";
+  returnLink.textContent = "Return to subjects and lessons";
   actions.append(advanceButton);
   quizCard.append(questionArea, options, feedback, actions, returnLink);
 
@@ -427,7 +427,7 @@ function renderQuiz(selection) {
           feedback.className = "quiz-feedback success";
           advanceButton.textContent = level === challengeQuestions.length
             ? "See challenge results"
-            : `Continue to level ${level + 1} →`;
+            : `Continue to level ${level + 1}`;
           advanceButton.hidden = false;
           advanceButton.onclick = renderLevel;
         } else {
@@ -522,7 +522,7 @@ if (lessonSelection) {
       );
       const link = document.createElement("a");
       link.className = "read-lesson-button";
-      link.href = "index.html";
+      link.href = "subjects.html";
       link.textContent = locked ? "Return to your learning path" : "Return to CURIOUSBOOSTER";
       quizCard.append(link);
     });

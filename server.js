@@ -15,14 +15,17 @@ const scrypt = promisify(crypto.scrypt);
 const SESSION_COOKIE = "cb_session";
 const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const PAYSTACK_API = "https://api.paystack.co";
+const GOOGLE_OAUTH_TOKEN_URL = "https://oauth2.googleapis.com/token";
+const GOOGLE_PLAY_API = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications";
 const APP_DIRECTORY = __dirname;
 const DEMO_PACKAGES = [
-  { id: "starter", credits: 5, amountPesewas: 1000, label: "Starter" },
-  { id: "standard", credits: 15, amountPesewas: 2500, label: "Study pack" },
-  { id: "value", credits: 40, amountPesewas: 6000, label: "Value pack" }
+  { id: "starter", playProductId: "credits_starter", credits: 5, amountPesewas: 1000, label: "Starter" },
+  { id: "standard", playProductId: "credits_standard", credits: 15, amountPesewas: 2500, label: "Study pack" },
+  { id: "value", playProductId: "credits_value", credits: 40, amountPesewas: 6000, label: "Value pack" }
 ];
 const publicPackages = DEMO_PACKAGES.map((item) => ({
   id: item.id,
+  playProductId: item.playProductId,
   credits: item.credits,
   priceGhs: (item.amountPesewas / 100).toFixed(2),
   label: item.label,
@@ -105,6 +108,13 @@ function createDatabase(databasePath) {
       delta INTEGER NOT NULL,
       reason TEXT NOT NULL,
       reference TEXT NOT NULL UNIQUE,
+      created_at INTEGER NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS play_billing_purchases (
+      purchase_token_hash TEXT PRIMARY KEY,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      product_id TEXT NOT NULL,
+      credits INTEGER NOT NULL,
       created_at INTEGER NOT NULL
     );
     CREATE INDEX IF NOT EXISTS sessions_expiry_idx ON sessions(expires_at);
@@ -199,6 +209,12 @@ function createApp(options = {}) {
   const baseUrl = new URL(appBaseUrl);
   const secureCookie = baseUrl.protocol === "https:";
   const configuredSecret = options.paystackSecretKey ?? process.env.PAYSTACK_SECRET_KEY ?? "";
+  const googlePlayServiceAccountJson = options.googlePlayServiceAccountJson ??
+    process.env.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON ?? "";
+  const androidPackageName = options.androidPackageName ??
+    process.env.ANDROID_PACKAGE_NAME ?? "com.curiousbooster.app";
+  const androidSha256CertFingerprint = options.androidSha256CertFingerprint ??
+    process.env.ANDROID_SHA256_CERT_FINGERPRINT ?? "";
   const databasePath = options.databasePath || process.env.DATABASE_PATH ||
     path.join(APP_DIRECTORY, "data", "curiousbooster.sqlite");
   const db = options.db || createDatabase(databasePath);
@@ -327,6 +343,75 @@ function createApp(options = {}) {
     res.json({ currency: "GHS", packages: publicPackages });
   });
 
+  app.post("/api/play-billing/verify", requireUser, authLimiter, async (req, res) => {
+    if (!googlePlayServiceAccountJson) {
+      return apiError(res, 503, "PLAY_BILLING_NOT_CONFIGURED", "Google Play purchases are not configured yet.");
+    }
+    const productId = typeof req.body?.productId === "string" ? req.body.productId : "";
+    const purchaseToken = typeof req.body?.purchaseToken === "string" ? req.body.purchaseToken : "";
+    const selectedPackage = DEMO_PACKAGES.find((item) => item.playProductId === productId);
+    if (!selectedPackage || !purchaseToken || purchaseToken.length > 4096) {
+      return apiError(res, 400, "INVALID_PURCHASE", "The Google Play purchase details are invalid.");
+    }
+
+    try {
+      const encodedPackage = encodeURIComponent(androidPackageName);
+      const encodedProduct = encodeURIComponent(productId);
+      const encodedToken = encodeURIComponent(purchaseToken);
+      const purchase = await googlePlayApiRequest(
+        googlePlayServiceAccountJson,
+        `${GOOGLE_PLAY_API}/${encodedPackage}/purchases/products/${encodedProduct}/tokens/${encodedToken}`
+      );
+      if (purchase.purchaseState !== 0 || (purchase.quantity && Number(purchase.quantity) !== 1)) {
+        return apiError(res, 400, "PURCHASE_NOT_COMPLETED", "Google Play has not confirmed this purchase.");
+      }
+
+      const tokenHash = crypto.createHash("sha256").update(purchaseToken).digest("hex");
+      const processPurchase = db.transaction(() => {
+        const previous = db.prepare(
+          "SELECT user_id, product_id, credits FROM play_billing_purchases WHERE purchase_token_hash = ?"
+        ).get(tokenHash);
+        if (previous) {
+          if (previous.user_id !== req.user.id || previous.product_id !== productId) {
+            return { conflict: true };
+          }
+          const user = db.prepare("SELECT credits FROM users WHERE id = ?").get(req.user.id);
+          return { alreadyProcessed: true, credits: user?.credits ?? 0 };
+        }
+
+        db.prepare(`
+          INSERT INTO play_billing_purchases
+          (purchase_token_hash, user_id, product_id, credits, created_at)
+          VALUES (?, ?, ?, ?, ?)
+        `).run(tokenHash, req.user.id, productId, selectedPackage.credits, Date.now());
+        db.prepare("UPDATE users SET credits = credits + ? WHERE id = ?")
+          .run(selectedPackage.credits, req.user.id);
+        db.prepare(`
+          INSERT INTO credit_ledger (user_id, delta, reason, reference, created_at)
+          VALUES (?, ?, ?, ?, ?)
+        `).run(req.user.id, selectedPackage.credits, "google_play_purchase", `play-billing:${tokenHash}`, Date.now());
+        const user = db.prepare("SELECT credits FROM users WHERE id = ?").get(req.user.id);
+        return { alreadyProcessed: false, credits: user.credits };
+      });
+      const result = processPurchase();
+      if (result.conflict) {
+        return apiError(res, 409, "PURCHASE_ALREADY_CLAIMED", "This purchase is already linked to another account.");
+      }
+
+      if (purchase.consumptionState !== 1) {
+        await googlePlayApiRequest(
+          googlePlayServiceAccountJson,
+          `${GOOGLE_PLAY_API}/${encodedPackage}/purchases/products/${encodedProduct}/tokens/${encodedToken}:consume`,
+          { method: "POST" }
+        );
+      }
+      return res.json({ ...result, creditsAdded: result.alreadyProcessed ? 0 : selectedPackage.credits });
+    } catch (error) {
+      console.error("Could not verify or acknowledge Google Play purchase.", error);
+      return apiError(res, 502, "PLAY_PURCHASE_VERIFICATION_FAILED", "Google Play could not confirm the purchase yet. Please try again.");
+    }
+  });
+
   app.get("/api/health", (req, res) => {
     try {
       db.prepare("SELECT 1").get();
@@ -416,6 +501,40 @@ function createApp(options = {}) {
     db.prepare("DELETE FROM sessions WHERE token_hash = ?").run(req.sessionTokenHash);
     clearSessionCookie(res, secureCookie);
     res.sendStatus(204);
+  });
+
+  app.delete("/api/auth/account", requireUser, authLimiter, async (req, res) => {
+    const password = typeof req.body?.password === "string" ? req.body.password : "";
+    if (!password || password.length > 200) {
+      return apiError(res, 400, "PASSWORD_REQUIRED", "Enter your password to delete your account.");
+    }
+
+    try {
+      const user = db.prepare("SELECT id, password_salt, password_hash FROM users WHERE id = ?")
+        .get(req.user.id);
+      if (!user) {
+        clearSessionCookie(res, secureCookie);
+        return apiError(res, 401, "AUTH_REQUIRED", "Sign in again before deleting your account.");
+      }
+      const hash = Buffer.from(await scrypt(password, Buffer.from(user.password_salt, "hex"), 64));
+      const expected = Buffer.from(user.password_hash, "hex");
+      if (hash.length !== expected.length || !crypto.timingSafeEqual(hash, expected)) {
+        return apiError(res, 401, "INVALID_CREDENTIALS", "The password is incorrect.");
+      }
+
+      const deleteAccount = db.transaction((userId) => {
+        db.prepare("DELETE FROM payments WHERE user_id = ?").run(userId);
+        db.prepare("DELETE FROM credit_ledger WHERE user_id = ?").run(userId);
+        db.prepare("DELETE FROM play_billing_purchases WHERE user_id = ?").run(userId);
+        db.prepare("DELETE FROM users WHERE id = ?").run(userId);
+      });
+      deleteAccount(user.id);
+      clearSessionCookie(res, secureCookie);
+      return res.sendStatus(204);
+    } catch (error) {
+      console.error("Could not delete learner account.", error);
+      return apiError(res, 500, "ACCOUNT_DELETE_FAILED", "Your account could not be deleted. Please try again.");
+    }
   });
 
   app.get("/api/me", (req, res) => {
@@ -585,6 +704,7 @@ function createApp(options = {}) {
   app.get("/", (req, res) => res.sendFile(path.join(APP_DIRECTORY, "index.html")));
   for (const file of [
     "index.html",
+    "subjects.html",
     "lesson.html",
     "quiz.html",
     "payment-return.html",
@@ -600,6 +720,24 @@ function createApp(options = {}) {
   }
   app.get("/manifest.webmanifest", (req, res) => {
     res.sendFile(path.join(APP_DIRECTORY, "manifest.webmanifest"));
+  });
+  app.get("/.well-known/assetlinks.json", (req, res) => {
+    if (!androidSha256CertFingerprint) {
+      return apiError(
+        res,
+        503,
+        "ANDROID_LINK_NOT_CONFIGURED",
+        "The Android app signing fingerprint has not been configured."
+      );
+    }
+    res.json([{
+      relation: ["delegate_permission/common.handle_all_urls"],
+      target: {
+        namespace: "android_app",
+        package_name: androidPackageName,
+        sha256_cert_fingerprints: [androidSha256CertFingerprint]
+      }
+    }]);
   });
   app.get("/service-worker.js", (req, res) => {
     res.set("Cache-Control", "no-cache");
@@ -630,6 +768,71 @@ function createApp(options = {}) {
 function getUnlockedLessons(db, userId) {
   return db.prepare("SELECT lesson_id FROM unlocked_lessons WHERE user_id = ? ORDER BY unlocked_at")
     .all(userId).map((row) => row.lesson_id);
+}
+
+let googleAccessTokenCache = null;
+
+async function getGooglePlayAccessToken(serviceAccountJson) {
+  let account;
+  try {
+    account = JSON.parse(serviceAccountJson);
+  } catch (error) {
+    throw new Error("Google Play service account configuration is not valid JSON.", { cause: error });
+  }
+  if (!account.client_email || !account.private_key) {
+    throw new Error("Google Play service account configuration is incomplete.");
+  }
+  if (googleAccessTokenCache?.clientEmail === account.client_email && googleAccessTokenCache.expiresAt > Date.now()) {
+    return googleAccessTokenCache.token;
+  }
+
+  const nowSeconds = Math.floor(Date.now() / 1000);
+  const jwtHeader = Buffer.from(JSON.stringify({ alg: "RS256", typ: "JWT" })).toString("base64url");
+  const jwtClaims = Buffer.from(JSON.stringify({
+    iss: account.client_email,
+    scope: "https://www.googleapis.com/auth/androidpublisher",
+    aud: GOOGLE_OAUTH_TOKEN_URL,
+    iat: nowSeconds,
+    exp: nowSeconds + 3600
+  })).toString("base64url");
+  const unsignedJwt = `${jwtHeader}.${jwtClaims}`;
+  const signature = crypto.sign("RSA-SHA256", Buffer.from(unsignedJwt), account.private_key).toString("base64url");
+  const assertion = `${unsignedJwt}.${signature}`;
+  const response = await fetch(GOOGLE_OAUTH_TOKEN_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+      assertion
+    }),
+    signal: AbortSignal.timeout(10000)
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || typeof result.access_token !== "string") {
+    throw new Error(`Google OAuth token request failed (${response.status}).`);
+  }
+  googleAccessTokenCache = {
+    clientEmail: account.client_email,
+    token: result.access_token,
+    expiresAt: Date.now() + Math.max(0, Number(result.expires_in || 3600) - 60) * 1000
+  };
+  return result.access_token;
+}
+
+async function googlePlayApiRequest(serviceAccountJson, url, options = {}) {
+  const accessToken = await getGooglePlayAccessToken(serviceAccountJson);
+  const response = await fetch(url, {
+    ...options,
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      ...(options.headers || {})
+    },
+    signal: AbortSignal.timeout(10000)
+  });
+  if (!response.ok) {
+    throw new Error(`Google Play Developer API request failed (${response.status}).`);
+  }
+  return response.json().catch(() => ({}));
 }
 
 async function verifyAndFulfill(db, secret, reference, expectedUserId = null) {
