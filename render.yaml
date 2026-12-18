@@ -3,12 +3,22 @@ services:
     name: curiousbooster
     runtime: node
     region: frankfurt
-    plan: free
+    plan: starter
     buildCommand: npm ci
     startCommand: npm start
     healthCheckPath: /api/health
+    disk:
+      name: curiousbooster-data
+      mountPath: /var/data
+      sizeGB: 1
     envVars:
       - key: NODE_ENV
         value: production
       - key: DATABASE_PATH
-        value: /tmp/curiousbooster.sqlite
+        value: /var/data/curiousbooster.sqlite
+      - key: ANDROID_PACKAGE_NAME
+        value: com.curiousbooster.app
+      - key: ANDROID_SHA256_CERT_FINGERPRINT
+        sync: false
+      - key: GOOGLE_PLAY_SERVICE_ACCOUNT_JSON
+        sync: false
