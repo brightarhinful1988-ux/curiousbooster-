@@ -1798,6 +1798,60 @@ function addReadingSection(parent, heading, paragraphs) {
   return section;
 }
 
+function createPlaneMirrorFigure() {
+  const figure = document.createElement("figure");
+  figure.className = "reading-figure lesson-photo";
+  const image = document.createElement("img");
+  image.src = "assets/plane-mirror-image-formation.svg";
+  image.alt = "Original ray diagram: a plane mirror reflects light from an object to an observer, who sees an upright virtual image the same distance behind the mirror.";
+  image.loading = "lazy";
+  image.decoding = "async";
+  const caption = document.createElement("figcaption");
+  caption.textContent = "Plane mirrors form an upright virtual image the same distance behind the mirror as the object is in front.";
+  figure.append(image, caption);
+  return figure;
+}
+
+function createLessonReadingImagesSection(lesson) {
+  const images = (window.lessonReadingImages?.[lesson.id] || [])
+    .filter((imageData) => !imageData.sectionTitle);
+  if (images.length === 0) {
+    return null;
+  }
+
+  const section = document.createElement("section");
+  section.className = "reader-section lesson-visual-notes";
+  addTextElement(section, "p", "eyebrow", "VISUAL NOTES");
+  addTextElement(section, "h2", "reading-subheading", "Explore the idea in pictures");
+
+  for (const imageData of images) {
+    section.append(createLessonReadingFigure(imageData));
+  }
+
+  return section;
+}
+
+function createLessonReadingFigure(imageData) {
+  const figure = document.createElement("figure");
+  figure.className = "reading-figure lesson-photo lesson-supplemental-figure";
+  const image = document.createElement("img");
+  image.src = imageData.path;
+  image.alt = imageData.alt;
+  image.loading = "lazy";
+  image.decoding = "async";
+  const caption = document.createElement("figcaption");
+  caption.textContent = imageData.caption;
+  figure.append(image, caption);
+  return figure;
+}
+
+function appendLessonReadingFigures(parent, lessonId, sectionTitle) {
+  const images = window.lessonReadingImages?.[lessonId] || [];
+  for (const imageData of images.filter((entry) => entry.sectionTitle === sectionTitle)) {
+    parent.append(createLessonReadingFigure(imageData));
+  }
+}
+
 function loadLesson() {
   const requestedLessonId = new URLSearchParams(window.location.search).get("lesson");
   if (requestedLessonId) {
@@ -1884,6 +1938,11 @@ function renderLesson(selection) {
 
   addTextElement(firstPage, "h1", "reader-title", lesson.title);
   firstPage.append(createAudioReader(pages));
+  firstPage.append(createLessonPicture(lesson, branchName, 0));
+  const visualNotes = createLessonReadingImagesSection(lesson);
+  if (visualNotes) {
+    firstPage.append(visualNotes);
+  }
 
   const readingIntroduction = document.createElement("section");
   readingIntroduction.className = "reader-section lesson-reading-introduction";
@@ -1958,6 +2017,7 @@ function renderLesson(selection) {
           figure.append(image, caption);
           readingSection.append(figure);
         }
+        appendLessonReadingFigures(readingSection, lesson.id, section.title);
       }
       page.append(readingSection);
       const extendedSection = addReadingSection(
@@ -1965,9 +2025,16 @@ function renderLesson(selection) {
         teachingSections[pageIndex].title,
         teachingSections[pageIndex].paragraphs
       );
-      extendedSection.append(createLessonPicture(lesson, branchName, pageIndex));
-      extendedSection.append(createTopicFigure(lesson, branchName, pageIndex, 0));
-      extendedSection.append(createTopicFigure(lesson, branchName, pageIndex, 1));
+      if (pageIndex === 0) {
+        if (lesson.id === "physics-optics") {
+          extendedSection.append(createPlaneMirrorFigure());
+        }
+      }
+      const sectionImages = (window.lessonReadingImages?.[lesson.id] || [])
+        .filter((imageData) => imageData.sectionTitle === teachingSections[pageIndex].title);
+      for (const imageData of sectionImages) {
+        extendedSection.append(createLessonReadingFigure(imageData));
+      }
     }
 
     const example = document.createElement("aside");
@@ -2009,9 +2076,14 @@ function renderLesson(selection) {
         teachingSections[pageIndex].title,
         teachingSections[pageIndex].paragraphs
       );
-      extendedSection.append(createLessonPicture(lesson, branchName, pageIndex));
-      extendedSection.append(createTopicFigure(lesson, branchName, pageIndex, 0));
-      extendedSection.append(createTopicFigure(lesson, branchName, pageIndex, 1));
+      if (pageIndex === 0 && lesson.id === "physics-optics") {
+        extendedSection.append(createPlaneMirrorFigure());
+      }
+      appendLessonReadingFigures(
+        extendedSection,
+        lesson.id,
+        teachingSections[pageIndex].title
+      );
     }
   }
 

@@ -1,7 +1,7 @@
 const APP_BASE_URL = new URL(self.registration.scope);
 const appUrl = (path) => new URL(path, APP_BASE_URL).href;
 const APP_BASE_PATH = APP_BASE_URL.pathname;
-const CACHE_NAME = "curiousbooster-shell-v5";
+const CACHE_NAME = "curiousbooster-shell-v8";
 const APP_SHELL = [
   "index.html",
   "lesson.html",
@@ -10,6 +10,7 @@ const APP_SHELL = [
   "app-client.js",
   "credits.js",
   "lesson-page.js",
+  "assets/lesson-reading-images.js",
   "quiz-page.js",
   "pwa.js",
   "manifest.webmanifest",
