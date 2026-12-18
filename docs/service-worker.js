@@ -1,7 +1,7 @@
 const APP_BASE_URL = new URL(self.registration.scope);
 const appUrl = (path) => new URL(path, APP_BASE_URL).href;
 const APP_BASE_PATH = APP_BASE_URL.pathname;
-const CACHE_NAME = "curiousbooster-shell-v11";
+const CACHE_NAME = "curiousbooster-shell-v12";
 const APP_SHELL = [
   "index.html",
   "lesson.html",
@@ -19,6 +19,7 @@ const APP_SHELL = [
   "assets/ambitious-science-icon-512.png",
   "assets/ambitious-science-icon.svg",
   "assets/curiousbooster-science-logo.svg",
+  "assets/pj.gif",
   "assets/icon-photo-laptop-books.jpg",
   "assets/icon-photo-fire.jpg",
   "assets/icon-photo-water-splash.jpg"
