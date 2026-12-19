@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" role="img" aria-labelledby="title description">
+  <title id="title">Image formation by a plane mirror</title>
+  <desc id="description">An object stands in front of a vertical plane mirror. A solid incident ray reflects to an observer, while a dashed extension behind the mirror points to an upright virtual image at an equal distance.</desc>
+  <defs>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#c94f43"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#237aa3"/>
+    </marker>
+    <marker id="arrow-measure" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#697b8c"/>
+    </marker>
+  </defs>
+  <rect width="860" height="460" rx="20" fill="#f7fafc"/>
+  <text x="430" y="42" fill="#193b5a" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">IMAGE FORMED BY A PLANE MIRROR</text>
+  <line x1="520" y1="80" x2="520" y2="370" stroke="#45596c" stroke-width="14"/>
+  <line x1="530" y1="80" x2="530" y2="370" stroke="#b8d7e8" stroke-width="4"/>
+  <text x="520" y="70" fill="#45596c" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">MIRROR</text>
+  <line x1="250" y1="360" x2="250" y2="170" stroke="#28734d" stroke-width="8" marker-end="url(#arrow-measure)"/>
+  <line x1="790" y1="360" x2="790" y2="170" stroke="#6b8296" stroke-width="7" stroke-dasharray="12 10" marker-end="url(#arrow-measure)"/>
+  <line x1="250" y1="360" x2="790" y2="360" stroke="#b8c4ce" stroke-width="3"/>
+  <text x="250" y="146" fill="#28734d" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">OBJECT</text>
+  <text x="790" y="146" fill="#52697d" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">VIRTUAL IMAGE</text>
+  <line x1="250" y1="170" x2="520" y2="260" stroke="#c94f43" stroke-width="5" marker-end="url(#arrow-red)"/>
+  <line x1="520" y1="260" x2="250" y2="350" stroke="#237aa3" stroke-width="5" marker-end="url(#arrow-blue)"/>
+  <line x1="520" y1="260" x2="790" y2="170" stroke="#8b6ca8" stroke-width="4" stroke-dasharray="10 9"/>
+  <line x1="470" y1="260" x2="570" y2="260" stroke="#8495a4" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="445" y="248" fill="#697b8c" font-family="Arial, sans-serif" font-size="14" text-anchor="end">normal</text>
+  <text x="370" y="198" fill="#a94138" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">incident ray</text>
+  <text x="355" y="326" fill="#1b6487" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">reflected ray</text>
+  <text x="670" y="205" fill="#76568f" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">virtual ray extension</text>
+  <circle cx="130" cy="390" r="18" fill="#f0c5a5"/>
+  <path d="M112 390q18-17 36 0q-18 17-36 0" fill="#fff" stroke="#52697d" stroke-width="2"/>
+  <circle cx="130" cy="390" r="5" fill="#28734d"/>
+  <text x="130" y="432" fill="#45596c" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">OBSERVER</text>
+  <line x1="250" y1="410" x2="510" y2="410" stroke="#697b8c" stroke-width="2" marker-start="url(#arrow-measure)" marker-end="url(#arrow-measure)"/>
+  <line x1="530" y1="410" x2="790" y2="410" stroke="#697b8c" stroke-width="2" marker-start="url(#arrow-measure)" marker-end="url(#arrow-measure)"/>
+  <text x="380" y="438" fill="#45596c" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">object distance</text>
+  <text x="660" y="438" fill="#45596c" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">image distance (equal)</text>
+</svg>

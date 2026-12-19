@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" role="img" aria-labelledby="title description">
+  <title id="title">Input, process, and output in an algorithm</title>
+  <desc id="description">Prices are the input, adding them is the process, and the total is the output.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#477665"/>
+    </marker>
+  </defs>
+  <rect x="12" y="12" width="976" height="356" rx="26" fill="#f3f7f4" stroke="#d7e5dc" stroke-width="3"/>
+  <text x="500" y="58" text-anchor="middle" fill="#163d32" font-family="Arial, sans-serif" font-size="31" font-weight="700">A clear route from problem to result</text>
+  <rect x="55" y="110" width="245" height="190" rx="20" fill="#ffffff" stroke="#8bb4a0" stroke-width="3"/>
+  <rect x="378" y="110" width="245" height="190" rx="20" fill="#ffffff" stroke="#dfbd74" stroke-width="3"/>
+  <rect x="701" y="110" width="245" height="190" rx="20" fill="#ffffff" stroke="#8bb4a0" stroke-width="3"/>
+  <path d="M310 205h55m250 0h55" fill="none" stroke="#477665" stroke-width="5" marker-end="url(#arrow)"/>
+  <text x="178" y="155" text-anchor="middle" fill="#176148" font-family="Arial, sans-serif" font-size="26" font-weight="700">INPUT</text>
+  <text x="178" y="202" text-anchor="middle" fill="#243b35" font-family="Arial, sans-serif" font-size="25">Prices: 12, 8, 15</text>
+  <text x="178" y="240" text-anchor="middle" fill="#62766d" font-family="Arial, sans-serif" font-size="21">Information needed</text>
+  <text x="500" y="155" text-anchor="middle" fill="#8a641c" font-family="Arial, sans-serif" font-size="26" font-weight="700">PROCESS</text>
+  <text x="500" y="202" text-anchor="middle" fill="#243b35" font-family="Arial, sans-serif" font-size="25">Start total at 0</text>
+  <text x="500" y="240" text-anchor="middle" fill="#62766d" font-family="Arial, sans-serif" font-size="21">Add prices in order</text>
+  <text x="824" y="155" text-anchor="middle" fill="#176148" font-family="Arial, sans-serif" font-size="26" font-weight="700">OUTPUT</text>
+  <text x="824" y="202" text-anchor="middle" fill="#243b35" font-family="Arial, sans-serif" font-size="25">Total: GH¢35</text>
+  <text x="824" y="240" text-anchor="middle" fill="#62766d" font-family="Arial, sans-serif" font-size="21">Result produced</text>
+</svg>

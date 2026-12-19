@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img" aria-labelledby="title description">
+  <title id="title">Trace table for a running total</title>
+  <desc id="description">Starting from zero, add prices of twelve, eight, and fifteen cedis to reach a total of thirty-five cedis.</desc>
+  <rect x="12" y="12" width="876" height="416" rx="24" fill="#f5f8f6" stroke="#d7e5dc" stroke-width="3"/>
+  <text x="450" y="58" text-anchor="middle" fill="#163d32" font-family="Arial, sans-serif" font-size="31" font-weight="700">Trace each change to the running total</text>
+  <rect x="90" y="94" width="720" height="250" rx="12" fill="#ffffff" stroke="#8bb4a0" stroke-width="3"/>
+  <path d="M90 148h720M90 197h720M90 246h720M90 295h720M330 94v250M570 94v250" fill="none" stroke="#d7e5dc" stroke-width="2"/>
+  <rect x="90" y="94" width="720" height="54" rx="10" fill="#e5efe8"/>
+  <text x="210" y="128" text-anchor="middle" fill="#176148" font-family="Arial, sans-serif" font-size="24" font-weight="700">STEP</text>
+  <text x="450" y="128" text-anchor="middle" fill="#176148" font-family="Arial, sans-serif" font-size="24" font-weight="700">PRICE (GH¢)</text>
+  <text x="690" y="128" text-anchor="middle" fill="#176148" font-family="Arial, sans-serif" font-size="24" font-weight="700">TOTAL (GH¢)</text>
+  <g fill="#243b35" font-family="Arial, sans-serif" font-size="26">
+    <text x="210" y="181" text-anchor="middle">Start</text><text x="450" y="181" text-anchor="middle">—</text><text x="690" y="181" text-anchor="middle">0</text>
+    <text x="210" y="230" text-anchor="middle">Add item 1</text><text x="450" y="230" text-anchor="middle">12</text><text x="690" y="230" text-anchor="middle">12</text>
+    <text x="210" y="279" text-anchor="middle">Add item 2</text><text x="450" y="279" text-anchor="middle">8</text><text x="690" y="279" text-anchor="middle">20</text>
+    <text x="210" y="328" text-anchor="middle">Add item 3</text><text x="450" y="328" text-anchor="middle">15</text><text x="690" y="328" text-anchor="middle">35</text>
+  </g>
+  <text x="450" y="390" text-anchor="middle" fill="#8a641c" font-family="Arial, sans-serif" font-size="24" font-weight="700">Final output: GH¢35</text>
+</svg>

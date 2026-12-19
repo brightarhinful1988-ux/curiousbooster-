@@ -2,7 +2,7 @@
   "name": "curiousbooster",
   "version": "1.0.0",
   "private": true,
-  "description": "CURIOUSBOOSTER high-school science learning app",
+  "description": "CURIOUSBOOSTER secondary science learning for adults",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

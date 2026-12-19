@@ -84,6 +84,10 @@ test("accounts, credit purchases, and protected lesson unlocks", async (context)
   assert.match(manifestResponse.headers.get("content-type"), /application\/manifest\+json/);
   assert.equal((await manifestResponse.json()).start_url, "/");
 
+  const assetLinksResponse = await fetch(`${baseUrl}/.well-known/assetlinks.json`);
+  assert.equal(assetLinksResponse.status, 503);
+  assert.equal((await assetLinksResponse.json()).error.code, "ANDROID_LINK_NOT_CONFIGURED");
+
   const serviceWorkerResponse = await fetch(`${baseUrl}/service-worker.js`);
   assert.equal(serviceWorkerResponse.status, 200);
   assert.equal(serviceWorkerResponse.headers.get("service-worker-allowed"), "/");
@@ -99,6 +103,7 @@ test("accounts, credit purchases, and protected lesson unlocks", async (context)
     headers: { ...origin, "Content-Type": "application/json" },
     body: JSON.stringify({ email: "learner@example.com", password: "a-long-test-password" })
   });
+
   assert.equal(registrationResponse.status, 201);
   assert.match(registrationResponse.headers.get("set-cookie"), /HttpOnly/);
   const registration = await registrationResponse.json();
@@ -166,6 +171,37 @@ test("accounts, credit purchases, and protected lesson unlocks", async (context)
     body: "{}"
   });
   assert.equal(logoutResponse.status, 204);
+});
+
+test("Digital Asset Links expose the configured Android signing certificate", async (context) => {
+  const temporaryDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "curiousbooster-twa-test-"));
+  const fingerprint = "AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:"
+    + "AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99";
+  const app = createApp({
+    appBaseUrl: "https://curiousbooster.example",
+    databasePath: path.join(temporaryDirectory, "test.sqlite"),
+    androidPackageName: "com.curiousbooster.app",
+    androidSha256CertFingerprint: fingerprint
+  });
+  const server = app.listen(0, "127.0.0.1");
+  await new Promise((resolve) => server.once("listening", resolve));
+  context.after(() => {
+    server.close();
+    app.locals.db.close();
+    fs.rmSync(temporaryDirectory, { recursive: true, force: true });
+  });
+
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+  const response = await fetch(`${baseUrl}/.well-known/assetlinks.json`);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), [{
+    relation: ["delegate_permission/common.handle_all_urls"],
+    target: {
+      namespace: "android_app",
+      package_name: "com.curiousbooster.app",
+      sha256_cert_fingerprints: [fingerprint]
+    }
+  }]);
 });
 
 test("verified payments add credits once and reject amount mismatches", async (context) => {
