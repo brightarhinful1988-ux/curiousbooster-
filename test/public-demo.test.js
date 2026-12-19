@@ -45,12 +45,12 @@ test("public demo build includes all lessons without account features", (context
   assert.match(html, /rel="canonical" href="https:\/\/brightarhinful1988-ux\.github\.io\/curiousbooster-\/"/);
   assert.match(html, /class="welcome-cta" href="subjects\.html"/);
   assert.match(html, /<video class="welcome-video" autoplay muted loop playsinline/);
-  assert.match(html, /<source src="img\/ppw\.mp4" type="video\/mp4"/);
+  assert.match(html, /<source src="img\/ppw10\.mp4" type="video\/mp4"/);
   assert.doesNotMatch(html, /id="branch-picker"|id="lesson-list"/);
   assert.match(subjectsHtml, /id="branch-picker"/);
   assert.match(subjectsHtml, /id="lesson-list"/);
   assert.match(stylesheet, /\.welcome-video\s*\{[\s\S]*object-fit:\s*cover;/);
-  assert.ok(fs.existsSync(path.join(temporaryDirectory, "img", "ppw.mp4")));
+  assert.ok(fs.existsSync(path.join(temporaryDirectory, "img", "ppw10.mp4")));
   assert.match(robots, /Sitemap: https:\/\/brightarhinful1988-ux\.github\.io\/curiousbooster-\/sitemap\.xml/);
   assert.match(subjectsHtml, /public-demo-notice/);
   assert.match(html, /After installation, the report form will open for you to complete/);

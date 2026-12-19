@@ -98,8 +98,8 @@ function buildPublicDemo(outputDirectory) {
   );
   fs.mkdirSync(path.join(outputDirectory, "img"), { recursive: true });
   fs.copyFileSync(
-    path.join(APP_DIRECTORY, "img", "ppw.mp4"),
-    path.join(outputDirectory, "img", "ppw.mp4")
+    path.join(APP_DIRECTORY, "img", "ppw10.mp4"),
+    path.join(outputDirectory, "img", "ppw10.mp4")
   );
   const branches = loadCurriculum();
   fs.writeFileSync(
