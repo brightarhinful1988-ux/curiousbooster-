@@ -44,11 +44,13 @@ test("public demo build includes all lessons without account features", (context
   assert.match(html, /CURIOUSBOOSTER \| Ghana SHS Science Lessons and Quizzes/);
   assert.match(html, /rel="canonical" href="https:\/\/brightarhinful1988-ux\.github\.io\/curiousbooster-\/"/);
   assert.match(html, /class="welcome-cta" href="subjects\.html"/);
+  assert.match(html, /<video class="welcome-video" autoplay muted loop playsinline/);
+  assert.match(html, /<source src="img\/ppw\.mp4" type="video\/mp4"/);
   assert.doesNotMatch(html, /id="branch-picker"|id="lesson-list"/);
   assert.match(subjectsHtml, /id="branch-picker"/);
   assert.match(subjectsHtml, /id="lesson-list"/);
-  assert.match(stylesheet, /url\("assets\/pj\.gif"\)/);
-  assert.ok(fs.existsSync(path.join(temporaryDirectory, "assets", "pj.gif")));
+  assert.match(stylesheet, /\.welcome-video\s*\{[\s\S]*object-fit:\s*cover;/);
+  assert.ok(fs.existsSync(path.join(temporaryDirectory, "img", "ppw.mp4")));
   assert.match(robots, /Sitemap: https:\/\/brightarhinful1988-ux\.github\.io\/curiousbooster-\/sitemap\.xml/);
   assert.match(subjectsHtml, /public-demo-notice/);
   assert.match(html, /After installation, the report form will open for you to complete/);
@@ -208,8 +210,7 @@ test("public demo build includes all lessons without account features", (context
   assert.match(quizSource, /new URLSearchParams\(window\.location\.search\)\.get\("lesson"\)/);
   assert.match(lessonHtml, /id="quiz-card"/);
   assert.match(lessonHtml, /<script src="quiz-page\.js" defer><\/script>/);
-  assert.match(serviceWorker, /curiousbooster-shell-v14/);
+  assert.match(serviceWorker, /curiousbooster-shell-v16/);
   assert.match(serviceWorker, /subjects\.html/);
-  assert.match(serviceWorker, /assets\/pj\.gif/);
   assert.doesNotMatch(quizSource, /[←→]/);
 });
